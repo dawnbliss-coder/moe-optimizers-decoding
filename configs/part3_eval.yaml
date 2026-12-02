@@ -1,0 +1,37 @@
+seed: 42
+eval_dir: data/part3/eval
+
+# null = use the full saved eval set (1000 samples); set an int to
+# subsample for a quick debug run.
+n_eval: null
+
+max_new_tokens: 64
+
+results_path: assets/part3_results.json
+generations_dir: data/part3/generations
+
+decoding_configs:
+  - name: greedy
+    strategy: greedy
+    params: {}
+  - name: top_k_10
+    strategy: top_k
+    params: { k: 10 }
+  - name: top_k_50
+    strategy: top_k
+    params: { k: 50 }
+  - name: top_p_0.9
+    strategy: top_p
+    params: { p: 0.9 }
+  - name: top_p_0.95
+    strategy: top_p
+    params: { p: 0.95 }
+  - name: beam_width_1
+    strategy: beam
+    params: { num_beams: 1 }
+  - name: beam_width_2
+    strategy: beam
+    params: { num_beams: 2 }
+  - name: beam_width_4
+    strategy: beam
+    params: { num_beams: 4 }

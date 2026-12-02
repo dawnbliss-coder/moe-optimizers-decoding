@@ -1,0 +1,104 @@
+{
+  "greedy": {
+    "strategy": "greedy",
+    "params": {},
+    "perplexity": 2.150301248246824,
+    "accuracy": 0.011215527011711371,
+    "unigram_precision": 0.108859375,
+    "unigram_recall": 0.16584183657289753,
+    "unigram_f1": 0.13010987229354054,
+    "seconds": 677.0073220729828,
+    "n_examples": 1000
+  },
+  "top_k_10": {
+    "strategy": "top_k",
+    "params": {
+      "k": 10
+    },
+    "perplexity": 7.663111500572177,
+    "accuracy": 0.012365858858645442,
+    "unigram_precision": 0.16680278934783704,
+    "unigram_recall": 0.25090274891042624,
+    "unigram_f1": 0.19813177237365998,
+    "seconds": 683.4196252822876,
+    "n_examples": 1000
+  },
+  "top_k_50": {
+    "strategy": "top_k",
+    "params": {
+      "k": 50
+    },
+    "perplexity": 13.656782265823862,
+    "accuracy": 0.01089142091152815,
+    "unigram_precision": 0.1594104876658665,
+    "unigram_recall": 0.23977257610084907,
+    "unigram_f1": 0.18921608642830362,
+    "seconds": 672.0663616657257,
+    "n_examples": 1000
+  },
+  "top_p_0.9": {
+    "strategy": "top_p",
+    "params": {
+      "p": 0.9
+    },
+    "perplexity": 23.67786486247652,
+    "accuracy": 0.009954643112914777,
+    "unigram_precision": 0.14803531604740378,
+    "unigram_recall": 0.22120365439903902,
+    "unigram_f1": 0.1752605439686903,
+    "seconds": 676.9112637042999,
+    "n_examples": 1000
+  },
+  "top_p_0.95": {
+    "strategy": "top_p",
+    "params": {
+      "p": 0.95
+    },
+    "perplexity": 33.51254681378292,
+    "accuracy": 0.009947044511235152,
+    "unigram_precision": 0.14210038150631904,
+    "unigram_recall": 0.2145020748641205,
+    "unigram_f1": 0.16895953104024525,
+    "seconds": 678.3490929603577,
+    "n_examples": 1000
+  },
+  "beam_width_1": {
+    "strategy": "beam",
+    "params": {
+      "num_beams": 1
+    },
+    "perplexity": 2.150301248246824,
+    "accuracy": 0.011215527011711371,
+    "unigram_precision": 0.108859375,
+    "unigram_recall": 0.16584183657289753,
+    "unigram_f1": 0.13010987229354054,
+    "seconds": 702.8389534950256,
+    "n_examples": 1000
+  },
+  "beam_width_2": {
+    "strategy": "beam",
+    "params": {
+      "num_beams": 2
+    },
+    "perplexity": 1.9495355909601837,
+    "accuracy": 0.010750905775651803,
+    "unigram_precision": 0.0960685891581409,
+    "unigram_recall": 0.1459250507279348,
+    "unigram_f1": 0.11450378228630706,
+    "seconds": 726.3639042377472,
+    "n_examples": 1000
+  },
+  "beam_width_4": {
+    "strategy": "beam",
+    "params": {
+      "num_beams": 4
+    },
+    "perplexity": 1.8068208023475494,
+    "accuracy": 0.012304871281395516,
+    "unigram_precision": 0.09347280267382128,
+    "unigram_recall": 0.13657197581472746,
+    "unigram_f1": 0.10885835590347422,
+    "seconds": 784.2893393039703,
+    "n_examples": 1000
+  }
+}

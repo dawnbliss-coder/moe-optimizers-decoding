@@ -1,0 +1,5 @@
+extends: part1_base.yaml
+name: variant1_dense_mlp
+
+ffn:
+  ffn_variant: 1

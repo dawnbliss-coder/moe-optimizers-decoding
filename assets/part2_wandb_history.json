@@ -1,0 +1,318 @@
+{
+  "part2_adamw": [
+    {
+      "_step": 303,
+      "train/tokens_seen": 4964352.0,
+      "val/loss": 6.243400974273682,
+      "val/bleu": 0.3403420218062764,
+      "val/perplexity": 514.6056989311952
+    },
+    {
+      "_step": 606,
+      "train/tokens_seen": 9928704.0,
+      "val/loss": 5.369800224304199,
+      "val/bleu": 0.8494504492882252,
+      "val/perplexity": 214.81994761277628
+    },
+    {
+      "_step": 909,
+      "train/tokens_seen": 14893056.0,
+      "val/loss": 5.063570728302002,
+      "val/bleu": 0.9745093976742275,
+      "val/perplexity": 158.1542350844414
+    },
+    {
+      "_step": 1212,
+      "train/tokens_seen": 19857408.0,
+      "val/loss": 4.892825775146484,
+      "val/bleu": 1.1856271412013455,
+      "val/perplexity": 133.32980227430548
+    },
+    {
+      "_step": 1515,
+      "train/tokens_seen": 24821760.0,
+      "val/loss": 4.785501375198364,
+      "val/bleu": 1.156482677567274,
+      "val/perplexity": 119.76139342612434
+    },
+    {
+      "_step": 1818,
+      "train/tokens_seen": 29786112.0,
+      "val/loss": 4.7131712532043455,
+      "val/bleu": 1.0799481392314743,
+      "val/perplexity": 111.40489343169638
+    },
+    {
+      "_step": 2121,
+      "train/tokens_seen": 34750464.0,
+      "val/loss": 4.6652953147888185,
+      "val/bleu": 1.2542001033521286,
+      "val/perplexity": 106.19694211920464
+    },
+    {
+      "_step": 2424,
+      "train/tokens_seen": 39714816.0,
+      "val/loss": 4.635871629714966,
+      "val/bleu": 1.474220826245021,
+      "val/perplexity": 103.11775933852928
+    },
+    {
+      "_step": 2727,
+      "train/tokens_seen": 44679168.0,
+      "val/loss": 4.616857051849365,
+      "val/bleu": 1.446495904073176,
+      "val/perplexity": 101.17554240947528
+    },
+    {
+      "_step": 3030,
+      "train/tokens_seen": 49643520.0,
+      "val/loss": 4.604800901412964,
+      "val/bleu": 1.4958293282402584,
+      "val/perplexity": 99.96307836020287
+    },
+    {
+      "_step": 3037,
+      "train/tokens_seen": 49758208.0,
+      "val/loss": 4.604028148651123,
+      "val/bleu": 1.4937318137610365,
+      "val/perplexity": 99.88586145394918
+    }
+  ],
+  "part2_mars": [
+    {
+      "_step": 303,
+      "train/tokens_seen": 4964352.0,
+      "val/loss": 6.342313842773438,
+      "val/bleu": 0.4548560411257013,
+      "val/perplexity": 568.1093073780456
+    },
+    {
+      "_step": 606,
+      "train/tokens_seen": 9928704.0,
+      "val/loss": 5.465582914352417,
+      "val/bleu": 0.7797833020954674,
+      "val/perplexity": 236.4136238457194
+    },
+    {
+      "_step": 909,
+      "train/tokens_seen": 14893056.0,
+      "val/loss": 5.147935171127319,
+      "val/bleu": 0.9154131414025141,
+      "val/perplexity": 172.07581612662585
+    },
+    {
+      "_step": 1212,
+      "train/tokens_seen": 19857408.0,
+      "val/loss": 4.975274658203125,
+      "val/bleu": 0.9710166572732744,
+      "val/perplexity": 144.78858706061828
+    },
+    {
+      "_step": 1515,
+      "train/tokens_seen": 24821760.0,
+      "val/loss": 4.867842721939087,
+      "val/bleu": 0.8559939022736133,
+      "val/perplexity": 130.04008147052534
+    },
+    {
+      "_step": 1818,
+      "train/tokens_seen": 29786112.0,
+      "val/loss": 4.797396430969238,
+      "val/bleu": 1.139381857571495,
+      "val/perplexity": 121.19446823512692
+    },
+    {
+      "_step": 2121,
+      "train/tokens_seen": 34750464.0,
+      "val/loss": 4.750524425506592,
+      "val/bleu": 1.3154939970062078,
+      "val/perplexity": 115.64491577105073
+    },
+    {
+      "_step": 2424,
+      "train/tokens_seen": 39714816.0,
+      "val/loss": 4.722346181869507,
+      "val/bleu": 1.3621799690411052,
+      "val/perplexity": 112.43172874909499
+    },
+    {
+      "_step": 2727,
+      "train/tokens_seen": 44679168.0,
+      "val/loss": 4.704546384811401,
+      "val/bleu": 1.215023191772975,
+      "val/perplexity": 110.44817261382276
+    },
+    {
+      "_step": 3030,
+      "train/tokens_seen": 49643520.0,
+      "val/loss": 4.693014545440674,
+      "val/bleu": 1.2021225811505398,
+      "val/perplexity": 109.18181776245746
+    },
+    {
+      "_step": 3037,
+      "train/tokens_seen": 49758208.0,
+      "val/loss": 4.692203340530395,
+      "val/bleu": 1.19272850324802,
+      "val/perplexity": 109.09328484979709
+    }
+  ],
+  "part2_lion": [
+    {
+      "_step": 303,
+      "train/tokens_seen": 4964352.0,
+      "val/loss": 7.043237371444702,
+      "val/bleu": 0.039061289505609983,
+      "val/perplexity": 1145.0886899322497
+    },
+    {
+      "_step": 606,
+      "train/tokens_seen": 9928704.0,
+      "val/loss": 6.850818557739258,
+      "val/bleu": 0.1449631995743567,
+      "val/perplexity": 944.6538439964287
+    },
+    {
+      "_step": 909,
+      "train/tokens_seen": 14893056.0,
+      "val/loss": 6.23564112663269,
+      "val/bleu": 0.14371100717032742,
+      "val/perplexity": 510.6278906657143
+    },
+    {
+      "_step": 1212,
+      "train/tokens_seen": 19857408.0,
+      "val/loss": 5.539376230239868,
+      "val/bleu": 0.6206880400054132,
+      "val/perplexity": 254.51918855978886
+    },
+    {
+      "_step": 1515,
+      "train/tokens_seen": 24821760.0,
+      "val/loss": 5.198216638565063,
+      "val/bleu": 0.8098303820515393,
+      "val/perplexity": 180.9492560356131
+    },
+    {
+      "_step": 1818,
+      "train/tokens_seen": 29786112.0,
+      "val/loss": 5.000574731826783,
+      "val/bleu": 1.1272426879577548,
+      "val/perplexity": 148.4984813849932
+    },
+    {
+      "_step": 2121,
+      "train/tokens_seen": 34750464.0,
+      "val/loss": 4.885734872817993,
+      "val/bleu": 0.8985689583732015,
+      "val/perplexity": 132.38771773104338
+    },
+    {
+      "_step": 2424,
+      "train/tokens_seen": 39714816.0,
+      "val/loss": 4.815918855667114,
+      "val/bleu": 0.9114739461985586,
+      "val/perplexity": 123.46020231423618
+    },
+    {
+      "_step": 2727,
+      "train/tokens_seen": 44679168.0,
+      "val/loss": 4.7747991752624515,
+      "val/bleu": 0.9026662198028179,
+      "val/perplexity": 118.4865172075274
+    },
+    {
+      "_step": 3030,
+      "train/tokens_seen": 49643520.0,
+      "val/loss": 4.747528247833252,
+      "val/bleu": 0.8904389204016675,
+      "val/perplexity": 115.29894161522257
+    },
+    {
+      "_step": 3037,
+      "train/tokens_seen": 49758208.0,
+      "val/loss": 4.746823873519897,
+      "val/bleu": 0.8895845300537153,
+      "val/perplexity": 115.21775659806885
+    }
+  ],
+  "part2_muon": [
+    {
+      "_step": 303,
+      "train/tokens_seen": 4964352.0,
+      "val/loss": 5.07954852104187,
+      "val/bleu": 0.5635821223987613,
+      "val/perplexity": 160.70148620842582
+    },
+    {
+      "_step": 606,
+      "train/tokens_seen": 9928704.0,
+      "val/loss": 4.655590200424195,
+      "val/bleu": 0.753005418838858,
+      "val/perplexity": 105.17127381542288
+    },
+    {
+      "_step": 909,
+      "train/tokens_seen": 14893056.0,
+      "val/loss": 4.480324716567993,
+      "val/bleu": 1.2102425256063394,
+      "val/perplexity": 88.26332858801366
+    },
+    {
+      "_step": 1212,
+      "train/tokens_seen": 19857408.0,
+      "val/loss": 4.361533699035644,
+      "val/bleu": 0.8247286184051298,
+      "val/perplexity": 78.37724940124944
+    },
+    {
+      "_step": 1515,
+      "train/tokens_seen": 24821760.0,
+      "val/loss": 4.257020258903504,
+      "val/bleu": 1.9121940252070526,
+      "val/perplexity": 70.59930208039378
+    },
+    {
+      "_step": 1818,
+      "train/tokens_seen": 29786112.0,
+      "val/loss": 4.165657563209534,
+      "val/bleu": 1.6109333034898239,
+      "val/perplexity": 64.43503862680814
+    },
+    {
+      "_step": 2121,
+      "train/tokens_seen": 34750464.0,
+      "val/loss": 4.0839408493041995,
+      "val/bleu": 1.877504023133281,
+      "val/perplexity": 59.37901311073571
+    },
+    {
+      "_step": 2424,
+      "train/tokens_seen": 39714816.0,
+      "val/loss": 4.017461266517639,
+      "val/bleu": 1.9427808798563253,
+      "val/perplexity": 55.55987491410672
+    },
+    {
+      "_step": 2727,
+      "train/tokens_seen": 44679168.0,
+      "val/loss": 3.9684254264831544,
+      "val/bleu": 2.0264140388895404,
+      "val/perplexity": 52.90116844794392
+    },
+    {
+      "_step": 3030,
+      "train/tokens_seen": 49643520.0,
+      "val/loss": 3.931516900062561,
+      "val/bleu": 1.9715588284206673,
+      "val/perplexity": 50.984257064554235
+    },
+    {
+      "_step": 3037,
+      "train/tokens_seen": 49758208.0,
+      "val/loss": 3.9324939346313474,
+      "val/bleu": 1.9590784185155992,
+      "val/perplexity": 51.03409478879532
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+extends: part2_base.yaml
+name: part2_lion_lr3e-5
+
+optimizer:
+  type: lion
+  lr: 3.0e-5 # bonus sweep: 1 order of magnitude smaller than the original 1e-4
+  betas: [0.9, 0.99]
+  weight_decay: 0.1

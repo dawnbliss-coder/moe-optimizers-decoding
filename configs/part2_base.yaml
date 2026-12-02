@@ -1,0 +1,43 @@
+# Shared across all Part 2 optimizer runs. Architecture matches Part 1's
+# variant 1 (dense baseline), per the assignment ("the same as the first
+# configuration of the previous task"). Training runs for exactly one pass
+# over the pre-chunked training blocks (= "1x dataset tokens"), logging
+# val loss/perplexity every 0.1x of that pass.
+
+model:
+  d_model: 256
+  n_ctx: 256
+  n_heads: 8
+  n_kv_heads: 8
+  n_layers: 6
+  d_ff: 1024
+  dropout: 0.1
+  pos_encoding: rope
+  attention: mha
+  norm: rmsnorm
+
+training:
+  seed: 42
+  batch_size: 64
+  grad_clip: 1.0
+  warmup_steps: 200
+  log_every: 50
+  eval_batches: 50
+  num_workers: 2
+  # browndw isn't a parallel corpus, so BLEU is scored the standard LM-eval
+  # way: fixed sample of held-out test blocks, first bleu_prompt_len tokens
+  # as prompt, greedy-generate bleu_gen_len tokens, score against the
+  # block's own next bleu_gen_len tokens as the reference.
+  bleu_n_samples: 50
+  bleu_prompt_len: 64
+  bleu_gen_len: 64
+
+paths:
+  chunks_dir: data/part2/chunks
+  checkpoint_dir: checkpoints/part2
+  tokenizer_path: assets/tokenizer/part1_tokenizer.json
+
+wandb:
+  enabled: true
+  project: anlp-a2-part2-optimizers
+  entity: null

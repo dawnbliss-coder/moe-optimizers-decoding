@@ -1,0 +1,207 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true, linkcolor=black, urlcolor=blue]{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{parskip}
+
+\title{ANLP Assignment 2: Report}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\textbf{HuggingFace checkpoints:} \href{https://huggingface.co/priyanka42875/anlp-a2-part1-moe}{Part 1} $\cdot$ \href{https://huggingface.co/priyanka42875/anlp-a2-part2-optimizers}{Part 2}
+
+\textbf{WandB runs:} \href{https://wandb.ai/priyanka42875-international-institute-of-information-tec/anlp-a2-part1-moe}{Part 1} $\cdot$ \href{https://wandb.ai/priyanka42875-international-institute-of-information-tec/anlp-a2-part2-optimizers}{Part 2}
+
+\section*{Part 1: Mixture of Experts}
+
+\subsection*{Setup}
+
+Decoder-only transformer, $d_{model}=256$, 6 layers, 8 heads, context length 256, RoPE positional encoding, RMSNorm. Trained on \texttt{belumind/en-vi-ja-curated-500k-triplets} (Vietnamese$\to$English and Japanese$\to$English), 30M training tokens per variant (held constant across all 5 for a fair comparison). Five FFN variants:
+
+\begin{enumerate}
+  \item Dense 2-layer MLP (baseline)
+  \item MoE, 4 experts, top-1 routed (total params matched to variant 1)
+  \item MoE, 4 experts, top-2 routed (total params matched to variant 1)
+  \item MoE, 1 always-on shared expert + 3 routed, top-1 of the 3 (total params matched to variant 1)
+  \item MoE, 4 experts, top-2 routed (active params matched to variant 1, so total params are larger, $\sim$29\% more than the baseline, by design)
+\end{enumerate}
+
+Variant 1's confirmed total parameter count: \textbf{12,927,744}. Variants 2--4 are matched to within $\sim$0.1\% of this (verified in code; see \texttt{src/part1/moe.py}'s parameter-solving logic); variant 5 instead matches \emph{active} parameters to this same value.
+
+\subsection*{Test-set results (1000 held-out pairs)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Variant & Perplexity & BLEU \\
+\midrule
+5. Active-matched    & 257.94 & 1.16 \\
+1. Dense             & 263.53 & 1.37 \\
+4. Shared+routed     & 265.76 & 0.90 \\
+3. MoE top-2         & 272.40 & 1.19 \\
+2. MoE top-1         & 279.58 & 1.28 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All five variants share the same architecture and training budget, so performance differences come from the FFN sublayer alone. Variant 1 is dense (no routing). Variant 2 routes to 1 of 4 experts, variant 3 to 2 of 4, variant 4 keeps 1 expert always-on plus a router over the remaining 3. Variant 5 is architecturally identical to variant 3, but sized so that \emph{active} parameters per token match variant 1 instead of \emph{total} parameters, making its total parameter pool $\sim$29\% larger while keeping per-token compute the same.
+
+On perplexity (lower is better), variant 5 performs best, since it is the only variant with extra total capacity at the same active compute as the baseline, the central argument for MoE. Variant 2 performs worst: splitting capacity across 4 experts but activating only 1 leaves each expert too small. Variant 3 beats variant 2 simply by activating 2 experts instead of 1 at the same budget. Variant 4 beats both because its always-on shared expert gets gradient signal every step, avoiding the expert starvation that a rarely-picked routed expert can suffer from.
+
+BLEU should not be read as a second ranking: all five scores sit in a narrow 0.9--1.4 range, at BLEU's noise floor. The disagreement with perplexity comes from what each metric measures: perplexity is teacher-forced (scored against true history), while BLEU comes from free-running greedy generation, where an early wrong token feeds into every later step, an exposure-bias effect. A model can be well-calibrated under teacher forcing yet drift when generating freely, so perplexity is the more trustworthy signal here, and BLEU mainly indicates limited generation quality overall rather than a meaningful ranking.
+
+\subsection*{Expert-activation heatmaps}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{assets/plots/part1_variant_comparison.png}
+\caption{Test perplexity and BLEU by FFN variant.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{assets/plots/part1_expert_load_distribution.png}
+\caption{Overall expert load distribution (averaged across layers, Japanese input).}
+\end{figure}
+
+Per-variant/per-language heatmaps: \texttt{assets/expert\_heatmaps/\{variant\}\_expert\_heatmap.png}. Raw per-layer numbers: \texttt{assets/expert\_heatmaps/expert\_usage.json}.
+
+Expert usage does not depend on input language: at every layer, in every MoE variant, the same expert dominates for both Vietnamese and Japanese input, with near-identical usage proportions. The router has not learned to specialize experts by language identity.
+
+Routing does, however, become increasingly skewed in later layers: early layers stay close to an even split across experts, while later layers concentrate heavily onto one expert. This is a real load imbalance, likely because the training setup has no auxiliary load-balancing loss to penalize uneven routing, leaving the router free to converge onto a small subset of "good enough" experts.
+
+\section*{Part 2: Optimizers}
+
+\subsection*{Setup}
+
+Same dense architecture as Part 1 variant 1. Trained on \texttt{browndw/human-ai-parallel-corpus} for one full pass ($\sim$49.76M tokens = ``1x dataset''), logging validation loss/perplexity and test BLEU every 0.1x.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llrr}
+\toprule
+Optimizer & Category & Final perplexity & Final BLEU \\
+\midrule
+Muon             & Matrix-based              & 51.03  & 1.96 \\
+AdamW            & AdamW                      & 99.89  & 1.49 \\
+MARS             & Variance-reduced AdamW     & 109.09 & 1.19 \\
+Lion             & Memory-efficient           & 115.22 & 0.89 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Training dynamics}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{assets/plots/part2_optimizer_comparison.png}
+\caption{Validation loss and test BLEU vs.\ tokens seen, all 4 optimizers.}
+\end{figure}
+
+All four optimizers trained the same architecture, data, and token budget, so differences come down to the update rule alone. AdamW (baseline) tracks momentum and squared gradients for an adaptive per-parameter step. MARS adds a variance-reduction correction term (`gamma'), reducing to exactly AdamW at `gamma=0'. Lion drops the squared-gradient term and updates every parameter by a fixed step size using only the \emph{sign} of momentum. Muon orthogonalizes the momentum update for 2D weight matrices.
+
+Muon performs best, with a lead that opens early and holds. Lion performs worst, plausibly because its sign-based update is far more sensitive to learning-rate choice than AdamW-style updates, and the fixed LR used here was not tuned for it. AdamW and MARS perform similarly, consistent with the small `gamma' making little difference at this scale.
+
+\subsection*{Bonus: hyperparameter sweep}
+
+To test the two hypotheses above, lr for Lion and gamma for MARS, were swept with two additional values each, keeping everything else (architecture, data, token budget) identical to the main runs.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{assets/plots/part2_bonus_lion_sweep.png}
+\caption{Lion learning-rate sweep: lr=3e-5, 1e-4 (original), 3e-4.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{assets/plots/part2_bonus_mars_sweep.png}
+\caption{MARS gamma sweep: gamma=0.025 (original), 0.1, 0.3.}
+\end{figure}
+
+For Lion, a larger learning rate performed better: lr=3e-4 and the original lr=1e-4 both converge to a similar final loss and clearly beat the smaller lr=3e-5, which takes much longer to converge and never catches up within the same token budget. This confirms the original hypothesis, Lion's sign-based update needed a larger step size than it was given, not a smaller one.
+
+For MARS, the trend ran the opposite way: as gamma increased from the original 0.025 to 0.1 to 0.3, validation loss got monotonically worse. So the original small gamma was not under-tuned; a stronger variance-reduction correction actually hurts here rather than revealing a hidden advantage over AdamW.
+
+\section*{Part 3: Decoding Strategies}
+
+\subsection*{Setup}
+
+Base model: \texttt{EleutherAI/\discretionary{}{}{}pythia-160m} (pretrained). Evaluated on 1000 \texttt{hamishivi/\discretionary{}{}{}ROCStories} prompt/continuation pairs. All decoding strategies built directly on \texttt{model.forward()} (no \texttt{model.generate()}).
+
+\subsection*{Quantitative results}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Config & Perplexity & Accuracy & Precision & Recall & F1 \\
+\midrule
+Greedy / Beam width 1 & 2.15  & 0.0112 & 0.1089 & 0.1658 & 0.1301 \\
+Top-k, $k=10$         & 7.66  & 0.0124 & 0.1668 & 0.2509 & 0.1981 \\
+Top-k, $k=50$         & 13.66 & 0.0109 & 0.1594 & 0.2398 & 0.1892 \\
+Top-p, $p=0.9$        & 23.68 & 0.0100 & 0.1480 & 0.2212 & 0.1753 \\
+Top-p, $p=0.95$       & 33.51 & 0.0099 & 0.1421 & 0.2145 & 0.1690 \\
+Beam width 2          & 1.95  & 0.0108 & 0.0961 & 0.1459 & 0.1145 \\
+Beam width 4          & 1.81  & 0.0123 & 0.0935 & 0.1366 & 0.1089 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Self-perplexity measures how probable the model finds its own generated output, not how good the text is. Greedy always takes the top token, so it is maximally unsurprised by itself and perplexity is lowest. Top-k/top-p deliberately sample away from the top token, so perplexity rises as k/p grow more permissive. Beam search lowers self-perplexity below greedy as width increases, since searching more candidates can surface a jointly more probable full sequence than greedy's locally-optimal path.
+
+Precision, recall and F1 measure how many words the generated text shares with the human reference, and here they point the opposite way from perplexity. Greedy and beam search look best on perplexity but score lowest on overlap (F1 about 0.11--0.13), while sampling scores clearly higher (F1 about 0.17--0.20). This is probably because greedy and beam outputs keep repeating the same few words, so they cover less of the reference vocabulary, whereas sampled text uses a wider range of words and hits more of them. Within sampling, F1 dips slightly as k and p grow (0.198 to 0.189 for top-k, 0.175 to 0.169 for top-p), which suggests that too much randomness starts pulling the text off-topic.
+
+Accuracy (exact token-position match to the reference) is flat and near-zero for every method, and is not very informative here: ROCStories continuations are open-ended creative writing, so matching one specific human reference word-for-word is an unreasonable bar regardless of generation quality.
+
+\subsection*{Beam search runtime vs.\ width}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+Beam width & Time / example \\
+\midrule
+1 & 323.5 ms \\
+2 & 331.0 ms \\
+4 & 337.0 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each beam-search step processes \emph{width} candidate sequences in parallel (vs. 1 for greedy), so per-step cost should scale as O(width). The measured times (323.5/331.0/337.0ms for widths 1/2/4) grow far more slowly than that, because at this model size and generation length, fixed per-step overhead dominates total time: a GPU absorbs a batch of 2--4 sequences almost as cheaply as a batch of 1. The O(width) scaling would be expected to show up with a larger model, longer generations, or larger beam width, where actual compute cost grows large enough to dominate the fixed overhead.
+
+\subsection*{Qualitative comparison}
+
+Repetition metric (distinct-2 = fraction of unique bigrams in generated text; lower = more repetitive), averaged over all 1000 examples:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Config & avg distinct-2 & avg length (words) \\
+\midrule
+Greedy / Beam width 1 & 0.381 & 43.0 \\
+Beam width 2          & 0.371 & 38.2 \\
+Beam width 4          & 0.347 & 36.5 \\
+Top-k, $k=10$         & 0.937 & 50.2 \\
+Top-k, $k=50$         & 0.975 & 50.1 \\
+Top-p, $p=0.9$        & 0.987 & 47.9 \\
+Top-p, $p=0.95$       & 0.990 & 47.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two findings stand out. First, widening the beam makes repetition \emph{worse} (distinct-2 falls from 0.381 at width 1 to 0.347 at width 4): beam search purely optimizes for the single highest joint-probability sequence, with no notion of diversity, and a short repeated phrase is often genuinely the highest-probability continuation for a small model. Searching more thoroughly just finds more of this degenerate pattern, also consistent with wider beams producing shorter outputs (43.0 to 36.5 words).
+
+Second, sampling removes this repetition almost entirely (distinct-2 jumps to 0.9+) but at a real cost to coherence that grows with k/p: smaller k stays mostly on-topic, while larger p increasingly drifts into unrelated territory. The two findings show the same tradeoff from both directions: beam search over-optimizes into repetition, while sampling fixes that at the cost of coherence.
+
+\end{document}

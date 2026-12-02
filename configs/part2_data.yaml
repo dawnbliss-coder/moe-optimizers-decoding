@@ -1,0 +1,14 @@
+dataset_name: browndw/human-ai-parallel-corpus
+seed: 42
+
+# The dataset ships as a single split; we carve our own train/val/test.
+val_fraction: 0.02
+test_fraction: 0.02
+
+n_ctx: 256
+
+# Reuses Part 1's already-trained tokenizer (same vocab_size keeps Part 1's
+# and Part 2's dense-baseline configs directly comparable; the corpus here
+# is English, which that byte-level BPE already covers).
+tokenizer_path: assets/tokenizer/part1_tokenizer.json
+chunks_dir: data/part2/chunks

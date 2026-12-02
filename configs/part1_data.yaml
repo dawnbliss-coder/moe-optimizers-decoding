@@ -1,0 +1,19 @@
+dataset_name: belumind/en-vi-ja-curated-500k-triplets
+seed: 42
+
+# Set to an int to subsample the (already vi/ja-expanded) training pairs for
+# a quick local debugging run; null uses the full ~892k training pairs.
+max_train_pairs: null
+
+# Optional row filters using the dataset's own quality/LaBSE scores; null = no filter.
+min_quality_score: null
+min_labse_score: null
+
+tokenizer:
+  vocab_size: 16000
+  min_frequency: 2
+
+n_ctx: 256
+
+tokenizer_path: assets/tokenizer/part1_tokenizer.json
+pairs_dir: data/part1/pairs

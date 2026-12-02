@@ -1,0 +1,10 @@
+extends: part2_base.yaml
+name: part2_mars_gamma0.3
+
+optimizer:
+  type: mars
+  lr: 3.0e-4
+  betas: [0.9, 0.999]
+  weight_decay: 0.01
+  gamma: 0.3 # bonus sweep: a much larger correction than the original 0.025
+  max_grad_norm: 1.0

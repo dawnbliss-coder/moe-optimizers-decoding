@@ -1,0 +1,10 @@
+extends: part2_base.yaml
+name: part2_mars_gamma0.1
+
+optimizer:
+  type: mars
+  lr: 3.0e-4
+  betas: [0.9, 0.999]
+  weight_decay: 0.01
+  gamma: 0.1 # bonus sweep: 4x the original 0.025, to test whether a stronger variance-reduction correction shows an effect
+  max_grad_norm: 1.0

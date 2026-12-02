@@ -1,0 +1,41 @@
+# Shared across all 5 Part 1 FFN-variant runs. Per the assignment, model
+# architecture (minus the FFN sublayer) and the training token budget must
+# stay identical across variants so results are comparable; only
+# configs/part1_variantN.yaml's `ffn:` section should differ between runs.
+
+model:
+  d_model: 256
+  n_ctx: 256
+  n_heads: 8
+  n_kv_heads: 8
+  n_layers: 6
+  d_ff: 1024 # dense baseline hidden dim; MoE variants derive expert_d_ff from this
+  dropout: 0.1
+  pos_encoding: rope # "sinusoidal" | "rope"
+  attention: mha # "mha" | "gqa"
+  norm: rmsnorm # "layernorm" | "rmsnorm"
+
+training:
+  seed: 42
+  batch_size: 64
+  lr: 3.0e-4
+  weight_decay: 0.1
+  warmup_steps: 500
+  grad_clip: 1.0
+  # Low Compute Tip in the problem statement: ~30M tokens ~1hr for a ~30M
+  # param model on a single 2080 Ti. Same budget for all 5 variants.
+  max_train_tokens: 30_000_000
+  log_every: 50
+  eval_every: 1000
+  eval_batches: 50
+  num_workers: 2
+
+paths:
+  tokenizer_path: assets/tokenizer/part1_tokenizer.json
+  pairs_dir: data/part1/pairs
+  checkpoint_dir: checkpoints/part1
+
+wandb:
+  enabled: true
+  project: anlp-a2-part1-moe
+  entity: null # set to your wandb username/org if it's not your default

@@ -1,0 +1,8 @@
+extends: part1_base.yaml
+name: variant4_moe_1shared_3routed_top1
+
+ffn:
+  ffn_variant: 4
+  n_experts: 3
+  n_active_experts: 1
+  n_shared_experts: 1

@@ -1,0 +1,6 @@
+seed: 42
+eval_dir: data/part3/eval
+n_samples: 100
+max_new_tokens: 32
+beam_widths: [1, 2, 4]
+results_path: assets/part3_beam_benchmark.json

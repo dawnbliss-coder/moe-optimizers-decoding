@@ -1,0 +1,21 @@
+seed: 42
+
+hf_repo_id: priyanka42875/anlp-a2-part1-moe
+tokenizer_path: assets/tokenizer/part1_tokenizer.json
+pairs_dir: data/part1/pairs
+n_ctx: 256
+
+# Subsample of the ~49,584-pair test split -- BLEU needs actual greedy
+# generation (no KV cache in this model), so evaluating the full test set
+# for all 5 variants would be slow; 1000 matches Part 3's own minimum.
+n_eval: 1000
+max_new_tokens: 64
+
+results_path: assets/part1_test_results.json
+
+variants:
+  - variant1_dense_mlp
+  - variant2_moe_4experts_top1
+  - variant3_moe_4experts_top2
+  - variant4_moe_1shared_3routed_top1
+  - variant5_moe_4experts_top2_active_matched
